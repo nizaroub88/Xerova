@@ -1,0 +1,204 @@
+@import './tailwind.css';
+
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  color: #0f172a;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #ffffff;
+}
+
+a {
+  color: inherit;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-16px) translateX(8px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -240% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.reveal-up {
+  animation: revealUp 700ms ease-out both;
+}
+
+.reveal-up-delay-1 {
+  animation: revealUp 700ms ease-out 120ms both;
+}
+
+.reveal-up-delay-2 {
+  animation: revealUp 700ms ease-out 220ms both;
+}
+
+.reveal-up-delay-3 {
+  animation: revealUp 700ms ease-out 320ms both;
+}
+
+.float-soft {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.float-soft-delay {
+  animation: floatSlow 7.5s ease-in-out 700ms infinite;
+}
+
+.glow-pulse {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+.shimmer-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.stagger > * {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: revealUp 600ms ease-out forwards;
+}
+
+.stagger > *:nth-child(1) { animation-delay: 80ms; }
+.stagger > *:nth-child(2) { animation-delay: 160ms; }
+.stagger > *:nth-child(3) { animation-delay: 240ms; }
+.stagger > *:nth-child(4) { animation-delay: 320ms; }
+.stagger > *:nth-child(5) { animation-delay: 400ms; }
+.stagger > *:nth-child(6) { animation-delay: 480ms; }
+
+.hover-lift {
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(15, 23, 42, 0.14);
+}
+
+.marquee-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.85rem;
+}
+
+.marquee-left {
+  animation: marqueeLeft 22s linear infinite;
+}
+
+.marquee-right {
+  animation: marqueeRight 22s linear infinite;
+}
+
+.tech-pill {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up,
+  .reveal-up-delay-1,
+  .reveal-up-delay-2,
+  .reveal-up-delay-3,
+  .float-soft,
+  .float-soft-delay,
+  .glow-pulse,
+  .stagger > *,
+  .marquee-left,
+  .marquee-right {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .shimmer-line::after {
+    animation: none !important;
+  }
+}
